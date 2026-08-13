@@ -1,6 +1,6 @@
 [gd_scene load_steps=22 format=3 uid="uid://cuueiiwcyhljj"]
 
-[ext_resource type="Script" uid="uid://cduq6ym68xe1f" path="res://Scenes/collectables.gd" id="1_cu5cs"]
+[ext_resource type="Script" uid="uid://cduq6ym68xe1f" path="res://scripts/collectables.gd" id="1_cu5cs"]
 [ext_resource type="Texture2D" uid="uid://ycuk50hemyvi" path="res://Collectors/Cherries.png" id="1_gf172"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dl81w"]
