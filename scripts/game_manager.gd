@@ -18,8 +18,6 @@ func add_point():
 	print(points)
 	if label:
 		label.text = "Points :" + str(points)
-	if collectables_container:
-		total_collection = collectables_container.get_child_count()
 	if points >= total_collection:
 		trigger_level_clear()
 	
