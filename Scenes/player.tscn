@@ -1,10 +1,13 @@
-[gd_scene load_steps=37 format=3 uid="uid://buv08nuxu6fvv"]
+[gd_scene load_steps=40 format=3 uid="uid://buv08nuxu6fvv"]
 
 [ext_resource type="Texture2D" uid="uid://cwxmav387dtxn" path="res://Player/Idle (32x32).png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://clp58jpayy4ca" path="res://scripts/player.gd" id="1_sweqy"]
 [ext_resource type="Texture2D" uid="uid://cnuaglu8brxb2" path="res://Player/Fall (32x32).png" id="2_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://qlgamwsed2gj" path="res://Player/Jump (32x32).png" id="4_1jxqw"]
 [ext_resource type="Texture2D" uid="uid://wr1dmy8iaq8b" path="res://Player/Run (32x32).png" id="5_dw050"]
+[ext_resource type="AudioStream" uid="uid://dfkgix4jquhfo" path="res://Audio/SFX/jumpsound.mp3" id="6_x3wgy"]
+[ext_resource type="AudioStream" uid="uid://dldb47endp46m" path="res://Audio/SFX/fall_sound.mp3" id="7_3smsa"]
+[ext_resource type="AudioStream" uid="uid://d03vqaawg020i" path="res://Audio/SFX/running_sound.mp3" id="8_8erm5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4flbx"]
 atlas = ExtResource("1_4flbx")
@@ -377,3 +380,15 @@ libraries = {
 &"": SubResource("AnimationLibrary_n7ghd")
 }
 autoplay = "idle"
+
+[node name="Jump_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_x3wgy")
+volume_db = -1.0
+
+[node name="Fall_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_3smsa")
+volume_db = -10.0
+
+[node name="Running_sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_8erm5")
+volume_db = -10.0

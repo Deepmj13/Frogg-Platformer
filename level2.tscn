@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://cv58hx7gxcc47"]
+[gd_scene load_steps=9 format=3 uid="uid://cv58hx7gxcc47"]
 
 [ext_resource type="Script" uid="uid://wpltcak5k1v2" path="res://scripts/game_manager.gd" id="1_r6vdu"]
 [ext_resource type="Texture2D" uid="uid://bf8q4enjkwdbb" path="res://Terrain/Terrain (16x16).png" id="2_6q4t8"]
 [ext_resource type="Texture2D" uid="uid://dof7n1h3cev4i" path="res://Background/Green.png" id="2_r40rm"]
 [ext_resource type="PackedScene" uid="uid://cuueiiwcyhljj" path="res://Scenes/collectables.tscn" id="3_8tcn8"]
 [ext_resource type="PackedScene" uid="uid://buv08nuxu6fvv" path="res://Scenes/player.tscn" id="4_8tcn8"]
+[ext_resource type="AudioStream" uid="uid://coytpa510pbkm" path="res://Audio/level_2.mp3" id="6_21xmu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r6vdu"]
 texture = ExtResource("2_6q4t8")
@@ -299,3 +300,8 @@ theme_override_font_sizes/font_size = 50
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("4_8tcn8")]
 position = Vector2(32, 512)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_21xmu")
+autoplay = true
+parameters/looping = true

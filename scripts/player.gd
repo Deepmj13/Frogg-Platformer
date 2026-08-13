@@ -5,6 +5,9 @@ const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 
 @onready var  anim = get_node("AnimationPlayer")
+@onready var JumpSound = $Jump_sound
+@onready var FallSound = $Fall_sound
+@onready var Running = $Running_sound
 
 func _ready():
 	#anim.play("idle")
@@ -28,6 +31,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 		if velocity.y == 0:
 			anim.play("run")
+			Running.play()
 		if direction == -1:
 			get_node("AnimatedSprite2D").flip_h = true
 		else:
@@ -40,7 +44,12 @@ func _physics_process(delta: float) -> void:
 			anim.play("idle")
 	
 	if not is_on_floor() and velocity.y > 0:
+		FallSound.play()
 		anim.play("fall")
 
 
 	move_and_slide()
+	if (is_on_ceiling() or is_on_wall()) and velocity.y < 0:
+		velocity.y = 0
+		JumpSound.stop()
+		JumpSound.play()
