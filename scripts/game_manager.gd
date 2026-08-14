@@ -15,14 +15,12 @@ func _ready() -> void:
 		
 func add_point():
 	points += 1
-	print(points)
 	if label:
 		label.text = "Points :" + str(points)
 	if points >= total_collection:
 		trigger_level_clear()
 	
 func trigger_level_clear()-> void:
-	print("Level Cleared!")
 	if level_cleared_label:
 		level_cleared_label.text = "Level Cleared!"
 		level_cleared_label.visible = true
