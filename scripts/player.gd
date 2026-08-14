@@ -20,7 +20,9 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY 
+		if velocity.y != -400.0 and velocity.y < 0:
+			JumpSound.play()
 		anim.play("jump")
 
 	
@@ -49,7 +51,7 @@ func _physics_process(delta: float) -> void:
 
 
 	move_and_slide()
-	if (is_on_ceiling() or is_on_wall()) and velocity.y < 0:
-		velocity.y = 0
-		JumpSound.stop()
-		JumpSound.play()
+	#if (is_on_ceiling() or is_on_wall()) and velocity.y < 0:
+		#velocity.y = 0
+		#JumpSound.stop()
+		#JumpSound.play()
