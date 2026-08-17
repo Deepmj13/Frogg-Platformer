@@ -1,0 +1,203 @@
+[gd_scene load_steps=9 format=3 uid="uid://sh4ydtw3gawj"]
+
+[ext_resource type="Script" uid="uid://b6uc3vkqpwhl3" path="res://scripts/main_menu.gd" id="1_787fc"]
+[ext_resource type="Texture2D" uid="uid://d1lbsoaju1php" path="res://Background/menu_background.png" id="2_ihofj"]
+[ext_resource type="FontFile" uid="uid://dtrfh3kfufda4" path="res://Fonts/RubikSprayPaint-Regular.ttf" id="3_xwboo"]
+[ext_resource type="AudioStream" uid="uid://7yjq2wyt0ac7" path="res://Audio/main.mp3" id="4_074w1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x6lt7"]
+texture = ExtResource("2_ihofj")
+modulate_color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_787fc"]
+bg_color = Color(0, 0, 0, 0.62352943)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihofj"]
+bg_color = Color(0, 0, 0, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwboo"]
+bg_color = Color(1, 1, 1, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_787fc")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_x6lt7")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -198.0
+offset_right = 2.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_xwboo")
+theme_override_font_sizes/font_size = 100
+text = "Ninja Froggy"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Menu" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartMenu" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -209.0
+offset_top = -30.0
+offset_right = 165.5
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="start" type="Button" parent="Menu/StartMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.011480397, 0.012003378, 0.010874301, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_787fc")
+text = "Start Game"
+
+[node name="options" type="Button" parent="Menu/StartMenu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_787fc")
+text = "Options"
+
+[node name="exit" type="Button" parent="Menu/StartMenu"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.011480397, 0.012003378, 0.010874301, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_787fc")
+text = "Exit"
+
+[node name="OptionPanel" type="Panel" parent="Menu"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -239.0
+offset_top = -91.0
+offset_right = 196.0
+offset_bottom = 239.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ihofj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/OptionPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.5
+offset_top = -121.0
+offset_right = 178.5
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="OptionTitle" type="Label" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FullScreen" type="CheckButton" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+text = "Full Screen"
+
+[node name="Music" type="Label" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFX" type="Label" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+text = "SFX"
+
+[node name="SFX_Slider" type="HSlider" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Back" type="Button" parent="Menu/OptionPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_xwboo")
+text = "Back"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_074w1")
+autoplay = true
+bus = &"Music"
+
+[connection signal="pressed" from="Menu/StartMenu/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Menu/StartMenu/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Menu/StartMenu/exit" to="." method="_on_exit_pressed"]
+[connection signal="toggled" from="Menu/OptionPanel/VBoxContainer/FullScreen" to="." method="_on_full_screen_toggled"]
+[connection signal="value_changed" from="Menu/OptionPanel/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="Menu/OptionPanel/VBoxContainer/SFX_Slider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="Menu/OptionPanel/VBoxContainer/Back" to="." method="_on_back_pressed"]
