@@ -19,7 +19,6 @@ func add_point():
 	points += 1
 	if label:
 		label.text = "Points :" + str(points)
-		total_collection = 2
 	if points >= total_collection:
 		trigger_level_clear()
 
@@ -33,3 +32,5 @@ func trigger_level_clear() -> void:
 	await get_tree().create_timer(1.5).timeout
 	if next_level_scene:
 		get_tree().change_scene_to_packed(next_level_scene)
+	else:
+		get_tree().change_scene_to_file("res://Scenes/win_screen.tscn")

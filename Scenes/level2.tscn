@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cv58hx7gxcc47"]
+[gd_scene load_steps=12 format=3 uid="uid://cv58hx7gxcc47"]
 
 [ext_resource type="Script" uid="uid://wpltcak5k1v2" path="res://scripts/game_manager.gd" id="1_r6vdu"]
 [ext_resource type="Texture2D" uid="uid://bf8q4enjkwdbb" path="res://Terrain/Terrain (16x16).png" id="2_6q4t8"]
@@ -6,9 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://cuueiiwcyhljj" path="res://Scenes/collectables.tscn" id="3_8tcn8"]
 [ext_resource type="PackedScene" uid="uid://buv08nuxu6fvv" path="res://Scenes/player.tscn" id="4_8tcn8"]
 [ext_resource type="AudioStream" uid="uid://coytpa510pbkm" path="res://Audio/level_2.mp3" id="6_21xmu"]
+[ext_resource type="AudioStream" uid="uid://cgrftr8lplu4" path="res://Audio/SFX/level_complete.mp3" id="7_lcrsv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_styii"]
 bg_color = Color(0, 0, 0, 0.75686276)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_killzone"]
+size = Vector2(2000, 100)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r6vdu"]
 texture = ExtResource("2_6q4t8")
@@ -321,3 +325,16 @@ position = Vector2(32, 512)
 stream = ExtResource("6_21xmu")
 autoplay = true
 parameters/looping = true
+
+[node name="Cheers" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_lcrsv")
+parameters/looping = true
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(575, 750)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_killzone")
+
+[connection signal="pressed" from="TextureRect/Pause" to="CharacterBody2D" method="_on_pause_pressed"]
+[connection signal="body_entered" from="KillZone" to="CharacterBody2D" method="die"]

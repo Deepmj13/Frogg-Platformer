@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bb204qa6t0jmt"]
+[gd_scene load_steps=13 format=3 uid="uid://bb204qa6t0jmt"]
 
 [ext_resource type="Texture2D" uid="uid://dof7n1h3cev4i" path="res://Background/Green.png" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://bf8q4enjkwdbb" path="res://Terrain/Terrain (16x16).png" id="2_h2yge"]
@@ -307,6 +307,9 @@ sources/0 = SubResource("TileSetAtlasSource_1bvp3")
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_344ge"]
 bg_color = Color(0, 0, 0, 0.75686276)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_killzone"]
+size = Vector2(2000, 100)
+
 [node name="main" type="TextureRect"]
 offset_right = 1504.0
 offset_bottom = 654.0
@@ -414,4 +417,11 @@ parameters/looping = true
 stream = ExtResource("7_6bp64")
 parameters/looping = true
 
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(752, 750)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_killzone")
+
 [connection signal="pressed" from="Points/Pause" to="CharacterBody2D" method="_on_pause_pressed"]
+[connection signal="body_entered" from="KillZone" to="CharacterBody2D" method="die"]

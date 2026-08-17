@@ -10,6 +10,11 @@ const DECELERATION = 1000.0
 @onready var fall_sound = $Fall_sound
 @onready var running_sound = $Running_sound
 
+var spawn_position: Vector2
+
+func _ready() -> void:
+	spawn_position = global_position
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -47,3 +52,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_pause_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Main_menu.tscn")
+
+func die() -> void:
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	running_sound.stop()
+	anim.play("idle")
